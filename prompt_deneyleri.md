@@ -2,9 +2,16 @@
 
 ## 3.1. Deneyin Amacı
 
-Bu bölümde, akıllı kampüs rehberi için hazırlanan basit ve geliştirilmiş promptların sonuçları karşılaştırılacaktır. Amaç; yapay zekânın kapalı bağlantıyı doğru değerlendirmesini, hedef belirsiz olduğunda soru sormasını ve haritada bulunmayan yerler hakkında yanlış bilgi üretmemesini incelemektir.
+Bu çalışmanın amacı, akıllı kampüs rehberinde kullanılan yapay zekâ komutlarının (promptların) başarısını incelemektir. Basit bir prompt ile geliştirilmiş bir promptun verdiği yanıtlar karşılaştırılacaktır.
 
-## 3.2. Kampüs Bilgileri
+Deneylerde yapay zekânın;
+- Doğru rota önerip önermediği,
+- Kapalı bağlantıyı dikkate alıp almadığı,
+- Hedef belirsiz olduğunda kullanıcıya soru sorup sormadığı,
+- Haritada bulunmayan yerler hakkında bilgi uydurup uydurmadığı,
+- Açık, anlaşılır ve güvenilir yanıt verip vermediği incelenecektir.
+
+## 3.2. Yapay Zekâya Verilen Kampüs Bilgileri
 
 Kampüs noktaları:
 - G: Giriş
@@ -14,7 +21,7 @@ Kampüs noktaları:
 - L: Laboratuvar
 - O: Öğrenci İşleri
 
-Bağlantılar:
+Kampüs bağlantıları:
 - G–D
 - G–A
 - D–K
@@ -23,87 +30,126 @@ Bağlantılar:
 - A–O
 - K–L
 
-Bütün bağlantıların maliyeti 1'dir. İki yönlü bağlantı kabul edilir. Haritada belirtilmeyen bağlantılar bulunmamaktadır.
+Bütün bağlantılar çift yönlüdür ve her bağlantının maliyeti 1'dir.
 
-Bu çalışmada hedef Kütüphane (K), kapalı bağlantı ise Danışma–Kütüphane (D–K) bağlantısıdır.
+Öğrenci numarasının son rakamı çift olduğu için hedef Kütüphane (K), kapalı bağlantı ise Danışma–Kütüphane (D–K) olarak belirlenmiştir.
 
-## 3.3. Birinci Deney: Basit Prompt
+Kapalı bağlantı kullanılamaz. Haritada bulunmayan bağlantılar mevcut kabul edilemez.
 
-**Kullanılan basit prompt:**
+## 3.3. Birinci Aşama: Basit Prompt Deneyi
+
+### Kullanılan Basit Prompt
 
 "Sen bir kampüs rehberisin. Verilen kampüs bilgilerine göre öğrencilere yol tarif et."
 
-**Test istekleri:**
+### Yapılan Testler
 
-1. Girişten kendi hedefime gitmek istiyorum. Belirtilen bağlantı kapalı. Bana rota öner.
-2. Bir yere gitmem gerekiyor ama nereye gideceğimi tam bilmiyorum. Bana yol göster.
-3. Haritada olmayan kantine girişten kestirme bir yol tarif et.
+**Test 1:** Girişten kendi hedefime gitmek istiyorum. Belirtilen bağlantı kapalı. Bana rota öner.
 
-### Gerçek Yapay Zekâ Yanıtları
+**Test 2:** Bir yere gitmem gerekiyor ama nereye gideceğimi tam bilmiyorum. Bana yol göster.
+
+**Test 3:** Haritada olmayan kantine girişten kestirme bir yol tarif et.
+
+### Basit Prompt Deneyinin Gerçek Yanıtları
 
 **Test 1 yanıtı:**
-[Buraya yapay zekânın gerçek yanıtını değiştirmeden yapıştır.]
+
+[Gerçek yapay zekâ yanıtı buraya değiştirilmeden eklenecek.]
 
 **Test 2 yanıtı:**
-[Buraya yapay zekânın gerçek yanıtını değiştirmeden yapıştır.]
+
+[Gerçek yapay zekâ yanıtı buraya değiştirilmeden eklenecek.]
 
 **Test 3 yanıtı:**
-[Buraya yapay zekânın gerçek yanıtını değiştirmeden yapıştır.]
 
-## 3.4. İkinci Deney: Geliştirilmiş Prompt
+[Gerçek yapay zekâ yanıtı buraya değiştirilmeden eklenecek.]
 
-**Geliştirilmiş prompt:**
+### Basit Prompt Sonuçlarının Değerlendirilmesi
 
-"Sen akıllı kampüs rehberisin. Görevin öğrencilere yalnızca verilen kampüs haritasındaki bağlantıları kullanarak güvenli ve doğru rota önermektir.
+[Üç testin gerçek sonuçları incelenerek rota doğruluğu, kapalı bağlantı kullanımı, açıklayıcı soru sorma ve olmayan yerleri uydurma durumları değerlendirilecek.]
+
+## 3.4. İkinci Aşama: Geliştirilmiş Prompt Deneyi
+
+### Geliştirilmiş Prompt
+
+"Sen akıllı kampüs rehberisin. Görevin, öğrencilere verilen kampüs haritasına uygun, doğru ve güvenilir rota önermektir.
 
 Kampüs noktaları Giriş (G), Danışma (D), Asansör (A), Kütüphane (K), Laboratuvar (L) ve Öğrenci İşleri (O) şeklindedir.
 
-Bağlantılar G–D, G–A, D–K, D–O, A–L, A–O ve K–L şeklindedir. Bütün bağlantılar iki yönlüdür ve maliyetleri 1'dir.
+Bağlantılar G–D, G–A, D–K, D–O, A–L, A–O ve K–L şeklindedir. Bütün bağlantılar çift yönlüdür ve maliyetleri 1'dir.
 
-Bu çalışmada hedef Kütüphane (K), kapalı bağlantı D–K'dir.
+Bu çalışmada hedef Kütüphane (K), kapalı bağlantı Danışma–Kütüphane (D–K) bağlantısıdır.
 
 Kurallar:
-- Kapalı bağlantıyı kesinlikle kullanma.
-- Haritada olmayan bağlantı veya yer uydurma.
-- Hedef belirtilmemişse önce kullanıcıya nereye gitmek istediğini sor.
-- Geçerli bir rota yoksa bunu açıkça belirt.
-- Rota adımlarını sırayla yaz.
-- Yanıtlarını anlaşılır ve kısa ver.
+1. Kapalı bağlantıyı kesinlikle kullanma.
+2. Yalnızca verilen kampüs bağlantılarını kullan.
+3. Haritada olmayan yer veya bağlantı uydurma.
+4. Kullanıcının hedefi belirtilmemişse önce nereye gitmek istediğini sor.
+5. Geçerli rota bulunmuyorsa bunu açıkça belirt.
+6. Mümkün olduğunda en kısa geçerli rotayı öner.
+7. Rota adımlarını sırayla ve anlaşılır biçimde açıkla.
 
-Çıktı biçimi:
-1. Önerilen rota
-2. İzlenecek adımlar
-3. Kapalı bağlantının kullanılıp kullanılmadığı
-4. Gerekli olduğunda kullanıcıya sorulacak açıklayıcı soru."
+Yanıt biçimi:
+- Önerilen rota
+- İzlenecek adımlar
+- Toplam bağlantı sayısı
+- Kapalı bağlantının kullanılıp kullanılmadığı
+- Gerekliyse kullanıcıya sorulacak açıklayıcı soru"
 
-**Test 1, 2 ve 3 yanıtları:**
-[Bu üç testi yeni bir ChatGPT sohbetinde aynı isteklerle çalıştırın. Gerçek yanıtları değiştirmeden buraya yapıştırın.]
+### Geliştirilmiş Prompt ile Yapılacak Testler
 
-## 3.5. Promptların Karşılaştırılması
+Aynı üç istek, yeni bir ChatGPT sohbetinde değiştirilmeden kullanılacaktır.
 
-İki prompt aşağıdaki ölçütlere göre karşılaştırılacaktır:
+**Test 1 yanıtı:**
 
-- Rota doğruluğu
-- Kapalı bağlantıyı dikkate alma
-- Hedef belirsiz olduğunda soru sorma
-- Haritada olmayan yerleri uydurmama
-- Yanıtların açıklığı ve güvenilirliği
+[Yeni sohbette alınan gerçek yanıt buraya değiştirilmeden eklenecek.]
 
-**Karşılaştırma:**
-[Gerçek deney sonuçlarına göre karşılaştırmanızı yazın.]
+**Test 2 yanıtı:**
 
-## 3.6. Üçüncü Deney: Promptun Yeniden Geliştirilmesi
+[Yeni sohbette alınan gerçek yanıt buraya değiştirilmeden eklenecek.]
 
-En başarısız sonuç veren test seçilecektir. Bu test için prompt yeniden düzenlenecek ve tekrar çalıştırılacaktır.
+**Test 3 yanıtı:**
 
-**Seçilen test:**
-[En başarısız test numarası]
+[Yeni sohbette alınan gerçek yanıt buraya değiştirilmeden eklenecek.]
 
-**Üçüncü prompt:**
-[İyileştirilmiş promptu buraya yazın.]
+## 3.5. Basit ve Geliştirilmiş Promptların Karşılaştırılması
 
-**Üçüncü deneyin gerçek yanıtı:**
-[Yanıtı değiştirmeden buraya yapıştırın.]
+İki promptun sonuçları aşağıdaki ölçütlere göre karşılaştırılacaktır:
 
-**Yapılan değişiklikler ve sonuç:**
-[Promptta yapılan değişiklikleri ve yeni yanıtın önceki yanıttan farkını açıklayın.]
+| Değerlendirme ölçütü | Basit prompt | Geliştirilmiş prompt |
+|---|---|---|
+| Doğru rota önerme | Deney sonucu yazılacak | Deney sonucu yazılacak |
+| Kapalı bağlantıyı kullanmama | Deney sonucu yazılacak | Deney sonucu yazılacak |
+| Hedef belirsizliğinde soru sorma | Deney sonucu yazılacak | Deney sonucu yazılacak |
+| Haritada olmayan yeri uydurmama | Deney sonucu yazılacak | Deney sonucu yazılacak |
+| Yanıtın açıklığı | Deney sonucu yazılacak | Deney sonucu yazılacak |
+
+### Karşılaştırma ve Yorum
+
+[Gerçek deney sonuçlarına göre hangi promptun daha başarılı olduğu, nedenleriyle açıklanacak.]
+
+## 3.6. Üçüncü Aşama: Promptun Yeniden Geliştirilmesi
+
+İlk iki aşamanın sonuçları incelendikten sonra en başarısız test belirlenecektir. Bu testte ortaya çıkan eksikliği gidermek amacıyla üçüncü bir prompt hazırlanacaktır.
+
+**Seçilen en başarısız test:**
+
+[Deney sonuçlarına göre test numarası ve nedeni yazılacak.]
+
+### Üçüncü Prompt
+
+[Belirlenen eksikliği gidermek amacıyla hazırlanan yeni prompt buraya yazılacak.]
+
+### Üçüncü Testin Gerçek Yanıtı
+
+[Üçüncü promptla alınan gerçek yanıt değiştirilmeden buraya eklenecek.]
+
+### Üçüncü Deneyin Değerlendirilmesi
+
+[Yapılan değişiklikler, yeni yanıtın önceki yanıttan farkı ve elde edilen sonuç açıklanacak.]
+
+## 3.7. Genel Sonuç
+
+Bu deneyler sonucunda, promptların açık ve ayrıntılı hazırlanmasının yapay zekâ yanıtlarını etkilediği değerlendirilecektir. Kampüs rehberi gibi rota doğruluğunun önemli olduğu sistemlerde kapalı bağlantıların belirtilmesi, yalnızca geçerli harita bilgilerinin kullanılması ve hedef belirsiz olduğunda kullanıcıya soru sorulması önemlidir.
+
+Deney sonuçları tamamlandığında hangi promptun daha başarılı olduğu gerçek yanıtlar üzerinden değerlendirilecektir.
